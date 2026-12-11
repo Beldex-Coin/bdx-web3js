@@ -577,4 +577,5 @@ export class BeldexWeb3 {
   static isUserRejection(e: unknown): boolean { return BdxRpcError.isUserRejection(e) }
   static isLocked(e: unknown): boolean { return BdxRpcError.isLocked(e) }
   static isUnauthorized(e: unknown): boolean { return BdxRpcError.isUnauthorized(e) }
+  static isUnknownOutcome(e: unknown): boolean { return BdxRpcError.isUnknownOutcome(e) }
 }
