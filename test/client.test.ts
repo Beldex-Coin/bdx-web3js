@@ -375,6 +375,11 @@ describe('error propagation', () => {
     expect(BeldexWeb3.isLocked(err)).toBe(false)
   })
 
+  it('static isUnknownOutcome matches BdxRpcError', () => {
+    expect(BeldexWeb3.isUnknownOutcome(new BdxRpcError(ERROR_CODES.UNKNOWN_OUTCOME, 'timeout'))).toBe(true)
+    expect(BeldexWeb3.isUnknownOutcome(new BdxRpcError(ERROR_CODES.REQUEST_EXPIRED, 'expired'))).toBe(false)
+  })
+
   it('times out slow reads with 4999', async () => {
     const fast = new BeldexWeb3(wallet.provider, { readTimeoutMs: 30 })
     wallet.delayMs = 200
